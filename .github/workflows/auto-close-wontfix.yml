@@ -2,11 +2,11 @@ name: Auto-close wontfix issues
 
 on:
   issues:
-    types: [labeled]
+    types: [opened, labeled]
 
 jobs:
   close-wontfix:
-    if: github.event.label.name == 'wontfix'
+    if: github.event.label.name == 'wontfix' || (github.event_name == 'opened' && contains(github.event.issue.labels.*.name, 'wontfix'))
     runs-on: ubuntu-latest
     steps:
       - name: Close issue
